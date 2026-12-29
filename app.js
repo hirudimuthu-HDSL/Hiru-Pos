@@ -40,7 +40,7 @@ async function enter(){const p=$('#pin').value;if(p.length<4)return alert('PIN �
 const own=()=>me.role==='owner';
 async function stopCam(){if(cam){const c=cam;cam=null;try{await c.stop();c.clear()}catch(e){}}}
 function show(v){stopCam();view=v;head();
- const tabs=[['sale','බිල්'],['jobs','Jobs'],['reload','Reload'],['items','Stock'],['cust','Customers'],['bills','අද බිල්'],...(own()?[['set','Settings']]:[])];
+ const tabs=[['sale','බිල්'],['jobs','Jobs'],['reload','Reload'],['items','Stock'],['labels','Labels'],['cust','Customers'],['bills','අද බිල්'],...(own()?[['set','Settings']]:[])];
  $('#nav').innerHTML=tabs.map(([k,n])=>`<button class="${k===v?'on':''}" onclick="show('${k}')">${n}</button>`).join('');V[v]()}
 const scanBox=fn=>`<div class="row"><input id="code" placeholder="Barcode / QR scan කරන්න හෝ නම ගහන්න" onkeydown="if(event.key==='Enter')${fn}(this.value)"><button onclick="camera(${fn})">Camera</button></div><div id="cam"></div>`;
 async function camera(fn){if(cam)return stopCam();if(!window.Html5Qrcode)return alert('Camera library load වුණේ නෑ');cam=new Html5Qrcode('cam');
