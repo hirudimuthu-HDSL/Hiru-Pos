@@ -1,0 +1,23 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiru Dimuthu POS</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--k:#000;--y:#ffd600;--g:#0f8a45;--b:#1020e0;--bg:#fff;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:var(--bg);color:#000}
+header{background:var(--k);color:var(--y);padding:8px 12px;display:flex;gap:10px;align-items:center}header img{height:44px}header b{flex:1;font-size:20px}
+nav{display:flex;overflow:auto;background:var(--y)}nav button{flex:1;background:none;border:0;border-radius:0;color:#000;white-space:nowrap}nav .on{background:var(--k);color:var(--y)}
+main{padding:12px;max-width:1100px;margin:auto}
+button,input,select,textarea{font:inherit;padding:10px;border:1px solid #999;border-radius:8px;max-width:100%}
+button{background:var(--g);color:#fff;border:0;cursor:pointer}button.s{background:#eee;color:#000}
+input,select,textarea{width:100%}label{display:block;margin:6px 0}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.row{display:flex;gap:6px;margin:6px 0}.tiles{display:flex;flex-wrap:wrap;gap:6px}.tiles button{background:var(--b)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}td input{width:80px;padding:6px}
+.tot{font-size:30px;font-weight:700;text-align:right}
+#print{display:none}@media print{body>*:not(#print){display:none!important}#print{display:block}}
+#print .h{text-align:center}#print img.logo{height:70px}.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;text-align:center;font-size:11px}.labels svg{max-width:100%}.labels div{break-inside:avoid}
+</style></head><body>
+<header id="hd"></header><nav id="nav"></nav><main id="m"></main><div id="print"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script><script src="jobs.js"></script><script src="reload.js"></script></body></html>
