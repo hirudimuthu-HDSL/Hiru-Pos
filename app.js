@@ -7,7 +7,7 @@ const DEF={name:'Hiru Dimuthu Communication',addr:'Madahapola, Melsiripura',reg:
 const cfg=()=>({...DEF,...D.cfg});
 function put(r,mt=Date.now()){r.mt=mt;r.d=1;D[r.id]=r;const tx=db.transaction('r','readwrite');tx.objectStore('r').put(r);
  tx.onerror=()=>alert('Save වුණේ නෑ! Storage බලන්න.');}
-const stock=id=>all('move').filter(m=>m.item===id).reduce((a,m)=>a+m.qty,0)-all('sale').reduce((a,s)=>a+s.lines.filter(l=>l.id===id).reduce((x,l)=>x+l.q,0),0);
+let stock=id=>all('move').filter(m=>m.item===id).reduce((a,m)=>a+m.qty,0)-all('sale').reduce((a,s)=>a+s.lines.filter(l=>l.id===id).reduce((x,l)=>x+l.q,0),0);
 async function hash(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hd:'+s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 
 /* sync */
@@ -75,11 +75,11 @@ function pay(){if(!cart.length)return alert('බිල් එක හිස්');
  if(s.paid<t)return alert('මුදල මදි. ණය කොටස තාම හදලා නෑ.');
  put(s);cart=[];draft={cust:'',disc:0,paid:''};V.sale();sync();printBill(s)}
 function edit(q){const i=find(q);if(!i){$('#iid').value='';$('#ic').value=q;$('#in').focus();return}
- $('#iid').value=i.id;$('#ic').value=i.code;$('#in').value=i.name;$('#ip').value=i.price;if(own())$('#ico').value=i.cost;$('#is').checked=i.svc;scrollTo(0,0)}
+ $('#iid').value=i.id;$('#ic').value=i.code;$('#in').value=i.name;$('#ip').value=i.price;if(own())$('#ico').value=i.cost;$('#is').checked=i.svc;$('#icat').value=i.cat||'';scrollTo(0,0)}
 function saveItem(){const old=D[$('#iid').value];let code=$('#ic').value.trim();const name=$('#in').value.trim();if(!name)return alert('නම දාන්න');
  if(!code)code='HD'+(ls('dev')||'PC1')+'-'+Date.now().toString().slice(-6);
  if(all('item').some(i=>i.code===code&&i.id!==old?.id))return alert('මේ code එක දැනටමත් තියෙනවා. Scan කරලා edit කරන්න.');
- const i={id:old?.id||uid(),t:'item',code,name,price:+$('#ip').value,cost:own()?+$('#ico').value:old?.cost||0,svc:$('#is').checked};put(i);
+ const i={id:old?.id||uid(),t:'item',code,name,price:+$('#ip').value,cost:own()?+$('#ico').value:old?.cost||0,svc:$('#is').checked,cat:$('#icat')?.value||''};put(i);
  const q=+$('#iq').value;if(q&&!i.svc)put({id:uid(),t:'move',item:i.id,qty:q,by:me.name,at:Date.now()});V.items();sync()}
 function saveCust(){const name=$('#cn').value.trim(),tel=$('#ct').value.trim();if(!name||!tel)return alert('නම සහ අංකය දාන්න');
  if(all('cust').some(c=>c.tel===tel))return alert('මේ අංකය දැනටමත් register කරලා');put({id:uid(),t:'cust',name,tel,addr:$('#ca').value});V.cust();sync()}
