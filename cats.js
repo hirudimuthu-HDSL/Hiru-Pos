@@ -34,3 +34,20 @@ V.sale=()=>{oldSale();const t=$('#m .tiles');
  t.insertAdjacentHTML('beforebegin',chips('stock',bf,'setBF'))};
 const oldSet=V.set;
 V.set=()=>{oldSet();$('#m').insertAdjacentHTML('afterbegin',catBtn())};
+
+/* live search on the bill screen */
+function matches(q){const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];
+ const exact=i=>i.code.toLowerCase()===w.join(' ');
+ return all('item').filter(i=>w.every(x=>(i.name+' '+i.code).toLowerCase().includes(x))).sort((a,b)=>exact(b)-exact(a)||a.name.localeCompare(b.name)).slice(0,10)}
+const plainSale=V.sale;
+V.sale=()=>{plainSale();const box=$('#code');let list=[],sel=0;
+ box.removeAttribute('onkeydown');box.autocomplete='off';
+ box.parentElement.insertAdjacentHTML('afterend','<div id="sug"></div>');
+ const sug=$('#sug');
+ const draw=()=>{sug.innerHTML=list.map((i,n)=>`<div data-n="${n}" style="padding:10px;cursor:pointer;border:1px solid #ddd;${n===sel?'background:#ffd600':''}">${esc(i.name)} — <b>රු. ${rs(i.price)}</b>${i.svc?'':' <small>(stock '+stock(i.id)+')</small>'}</div>`).join('')};
+ box.oninput=()=>{list=matches(box.value);sel=0;draw()};
+ sug.onclick=e=>{const d=e.target.closest('[data-n]');if(d)add(list[d.dataset.n].code)};
+ box.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.length){sel=(sel+(e.key==='ArrowDown'?1:list.length-1))%list.length;draw()}}
+  else if(e.key==='Escape'){list=[];draw()}
+  else if(e.key==='Enter'&&box.value.trim()){const m=list.length?list:matches(box.value);add(m.length?m[sel]?.code||m[0].code:box.value)}}};
