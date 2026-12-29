@@ -51,3 +51,14 @@ V.sale=()=>{plainSale();const box=$('#code');let list=[],sel=0;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.length){sel=(sel+(e.key==='ArrowDown'?1:list.length-1))%list.length;draw()}}
   else if(e.key==='Escape'){list=[];draw()}
   else if(e.key==='Enter'&&box.value.trim()){const m=list.length?list:matches(box.value);add(m.length?m[sel]?.code||m[0].code:box.value)}}};
+
+/* change PIN (owner only, Settings) */
+const setNoPin=V.set;
+V.set=()=>{setNoPin();
+ $('#sn').parentElement.parentElement.insertAdjacentHTML('beforeend',`<h3>Change PIN</h3><label>Account<select id="pu">${all('user').map(u=>`<option value="${u.id}" ${u.id===me.id?'selected':''}>${esc(u.name)} (${u.role})</option>`).join('')}</select></label>
+ <label>Your current PIN<input id="p0" type="password" inputmode="numeric"></label><label>New PIN<input id="p1" type="password" inputmode="numeric"></label><label>New PIN again<input id="p2" type="password" inputmode="numeric"></label><button onclick="changePin()">Change PIN</button>`)};
+async function changePin(){const u=D[$('#pu').value],old=$('#p0').value,a=$('#p1').value;
+ if(await hash(old)!==D[me.id].pin)return alert('Your current PIN is wrong');
+ if(a.length<4)return alert('The new PIN needs at least 4 digits');
+ if(a!==$('#p2').value)return alert('The new PINs do not match');
+ put({...u,pin:await hash(a)});if(u.id===me.id)me=D[u.id];alert('PIN changed for '+u.name);V.set();sync()}
